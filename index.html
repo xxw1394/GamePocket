@@ -19,6 +19,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .gp-stats { padding: 28px 20px; max-width: 1100px; margin: 0 auto 28px; }
+    .gp-stats-inner { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .gp-stat-card { background:linear-gradient(145deg,rgba(212,175,55,.09),rgba(5,4,3,.72)); border:1px solid rgba(212,175,55,.28); border-radius:18px; padding:22px; text-align:center; }
+    .gp-stat-label { color:var(--text-muted, #b8b1a0); font-size:14px; margin-bottom:10px; }
+    .gp-stat-number { color:#f4d678; font-size:clamp(28px,5vw,40px); font-weight:800; font-variant-numeric:tabular-nums; line-height:1.2; }
+    .gp-stat-note { color:#948b75; font-size:11px; margin-top:8px; }
+    @media(max-width:560px){ .gp-stats-inner{grid-template-columns:1fr;} }
+  </style>
+
 </head>
 <body>
   <canvas id="dust" aria-hidden="true"></canvas>
@@ -486,6 +497,54 @@
       </div>
     </section>
   </main>
+
+
+  <section class="gp-stats" aria-label="GamePocket statistics">
+    <div class="gp-stats-inner">
+      <div class="gp-stat-card">
+        <div class="gp-stat-label" data-en="Website visitors (this browser)">زوار الموقع (على هذا المتصفح)</div>
+        <div class="gp-stat-number" id="gpVisitorCount" aria-live="polite">—</div>
+        <div class="gp-stat-note" data-en="Local count on this device only">العدد محفوظ على هذا الجهاز فقط</div>
+      </div>
+      <div class="gp-stat-card">
+        <div class="gp-stat-label" data-en="Download button clicks (this browser)">ضغطات تحميل التطبيق (على هذا المتصفح)</div>
+        <div class="gp-stat-number" id="gpDownloadCount" aria-live="polite">—</div>
+        <div class="gp-stat-note" data-en="Counts clicks, not confirmed completed downloads">يحسب الضغطات وليس اكتمال التحميل</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const visitorKey = 'gamepocket_local_visitors_v1';
+      const downloadKey = 'gamepocket_local_download_clicks_v1';
+      try {
+        if (!localStorage.getItem(visitorKey)) {
+          const current = Number(localStorage.getItem(visitorKey) || 0);
+          localStorage.setItem(visitorKey, String(current + 1));
+        }
+        const visitorCount = Number(localStorage.getItem(visitorKey) || 1);
+        const downloadCount = Number(localStorage.getItem(downloadKey) || 0);
+        const visitorEl = document.getElementById('gpVisitorCount');
+        const downloadEl = document.getElementById('gpDownloadCount');
+        if (visitorEl) visitorEl.textContent = visitorCount.toLocaleString();
+        if (downloadEl) downloadEl.textContent = downloadCount.toLocaleString();
+
+        document.querySelectorAll('a.dl-link').forEach(link => {
+          link.addEventListener('click', () => {
+            const next = Number(localStorage.getItem(downloadKey) || 0) + 1;
+            localStorage.setItem(downloadKey, String(next));
+            if (downloadEl) downloadEl.textContent = next.toLocaleString();
+          });
+        });
+      } catch (e) {
+        const visitorEl = document.getElementById('gpVisitorCount');
+        const downloadEl = document.getElementById('gpDownloadCount');
+        if (visitorEl) visitorEl.textContent = '—';
+        if (downloadEl) downloadEl.textContent = '—';
+      }
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="footer-inner">
