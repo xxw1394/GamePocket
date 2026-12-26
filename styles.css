@@ -386,8 +386,13 @@ kbd {
 
 .hero-social {
   margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
+.creator-pill,
 .social-pill {
   display: inline-flex;
   align-items: center;
@@ -402,6 +407,7 @@ kbd {
   transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.22s ease;
 }
 
+.creator-pill svg,
 .social-pill svg {
   width: 16px;
   height: 16px;
@@ -409,6 +415,7 @@ kbd {
   flex-shrink: 0;
 }
 
+.creator-pill strong,
 .social-pill strong {
   color: var(--gold-light);
   font-weight: 700;
@@ -1588,6 +1595,11 @@ kbd {
   width: 16px;
   height: 16px;
   color: var(--gold);
+}
+
+.footer-credit strong {
+  color: var(--gold-light);
+  font-weight: 700;
 }
 
 /* Toast */
