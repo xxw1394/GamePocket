@@ -320,8 +320,8 @@
       } else {
         showToast(
           isEn
-            ? 'Downloading GamePocket-Setup.exe…'
-            : 'جاري بدء تحميل GamePocket-Setup.exe…'
+            ? 'Downloading GamePocket v2-Setup.exe…'
+            : 'جاري بدء تحميل GamePocket v2-Setup.exe…'
         );
       }
     });
